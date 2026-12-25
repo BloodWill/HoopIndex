@@ -66,7 +66,7 @@ h2{margin:4px 0 0;font:700 22px var(--head);color:var(--ink)}
 .bshelf{display:flex;gap:10px;align-items:center} .bshelf div{display:flex;flex-direction:column;font-size:12px;color:var(--mut)} .bshelf b{font-size:13px;color:var(--ink)} .bshelf.off{opacity:.65}
 .new{font-size:9px;color:var(--good);font-weight:700;letter-spacing:.1em}
 .foot{margin:0;font-size:10px;letter-spacing:.04em;color:var(--faint);line-height:1.6}
-.stage{perspective:1400px}
+.stage{perspective:1400px} .stage.wait .grip{visibility:hidden} .t-card{overflow:clip}
 .grip{width:320px;height:440px;padding:20px;margin:-20px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .grip:active{cursor:grabbing}
 .sway{width:280px;height:400px;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
