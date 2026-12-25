@@ -139,6 +139,18 @@
     btn.addEventListener("click", () => { ry = Math.round(ry / 180) * 180 + 180; rx = 0; set(true); });
   }
 
+  async function strikeCard() {
+    const stage = $(".stage"), btn = $("#flip"); let view = null;
+    if (window.HoopCardView) {
+      stage.classList.add("wait"); const slow = setTimeout(() => stage.classList.remove("wait"), 1500);
+      const turned = b => { btn.textContent = b ? "SHOW FRONT" : "FLIP"; btn.setAttribute("aria-pressed", b ? "true" : "false"); };
+      try { view = await HoopCardView.mount(stage, HoopCardView.fromPayload(P), { onFlip: turned }); } catch (e) {  }
+      clearTimeout(slow);
+    }
+    if (view) { stage.classList.add("wait"); btn.addEventListener("click", view.flip); }
+    else { stage.classList.remove("wait"); wireCard(); }
+  }
+
   function badgeStrip() {
     const held = {}; for (const b of P.badges) held[b[0]] = b;
     const order = ["new", "up", "held"];
@@ -256,7 +268,7 @@
     <div class="two">${shotsTile()}${formTile()}</div>
     <section class="tile shelf" aria-label="Badges"><p class="lab">BADGES · ${P.badges.length} OF 12 · GIVEN EACH MONDAY</p><div class="bshelves">${badgeShelf()}</div></section>
     <p class="foot mono">Stats: NBA.com. JPM, skills, tiers, badges, the outlook and fantasy values are ${esc(P.site)}'s own. A card at 15+ minutes a game and 10+ games; tiers by JPM among card holders: Crown 1–5, Purple diamond 6–15, Diamond 16–30, Platinum 31–70, Gold 71–150, Silver 151–270, Bronze the rest. <a href="${home}#player=${encodeURIComponent(p.key)}">Full profile →</a> · ${esc(P.version)}</p></main>`;
-  wireCard(); drawGames(); drawCourt();
+  strikeCard(); drawGames(); drawCourt();
   for (const b of document.querySelectorAll("[data-m]")) b.addEventListener("click", () => { metric = b.dataset.m; for (const x of document.querySelectorAll("[data-m]")) x.setAttribute("aria-pressed", x === b); drawGames(); });
   for (const b of document.querySelectorAll("[data-s]")) b.addEventListener("click", () => { shotsMode = b.dataset.s; for (const x of document.querySelectorAll("[data-s]")) x.setAttribute("aria-pressed", x === b); drawCourt(); });
   $("#theme").addEventListener("click", () => { const on = root.getAttribute("data-theme") !== "midnight"; if (on) root.setAttribute("data-theme", "midnight"); else root.removeAttribute("data-theme"); try { localStorage.setItem(THEME_KEY, on ? "midnight" : "daylight"); } catch (e) {  } const t = $("#theme"); t.textContent = on ? "DAYLIGHT" : "MIDNIGHT"; t.setAttribute("aria-pressed", on); });
